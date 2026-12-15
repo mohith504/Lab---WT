@@ -1,0 +1,19 @@
+FROM dunglas/frankenphp:1-php8.4-alpine
+
+WORKDIR /app
+
+# Use production PHP settings and allow a small optional image upload.
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && printf '%s\n' \
+        'file_uploads=On' \
+        'upload_max_filesize=2M' \
+        'post_max_size=4M' \
+        'max_file_uploads=1' \
+        > "$PHP_INI_DIR/conf.d/zz-campusdesk.ini"
+
+COPY Caddyfile /etc/caddy/Caddyfile
+COPY index.php process.php style.css script.js /app/public/
+
+ENV PORT=80
+
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]

@@ -1,0 +1,2 @@
+Copy the original profile picture supplied by the user into this folder and name it profile.png.
+Do not replace it with a generated or stock image.

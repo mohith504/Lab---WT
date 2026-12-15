@@ -1,0 +1,9 @@
+.git
+.gitignore
+.DS_Store
+Thumbs.db
+README.md
+.vercel
+node_modules
+vendor
+*.log
